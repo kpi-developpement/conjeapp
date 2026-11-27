@@ -1,0 +1,31 @@
+server:
+  # 8080 est souvent occupé (Apache/XAMPP) : on utilise 8090 en local. Surchargeable via SERVER_PORT.
+  port: ${SERVER_PORT:8090}
+
+spring:
+  application:
+    name: conge-backend
+  datasource:
+    # Base H2 fichier (zéro installation). Pour PostgreSQL : lancer avec --spring.profiles.active=postgres
+    url: jdbc:h2:file:./data/congedb;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate.format_sql: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+app:
+  cors-origins: ${APP_CORS_ORIGINS:http://localhost:3000,http://10.10.10.25:2765}
+  # Données de démonstration au premier démarrage (base vide)
+  seed-demo: ${APP_SEED_DEMO:true}

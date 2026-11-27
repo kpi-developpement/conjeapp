@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://10.10.10.50:5432/congedatabase}
+    username: ${SPRING_DATASOURCE_USERNAME:kyntus_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:kyntus_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+  h2:
+    console:
+      enabled: false

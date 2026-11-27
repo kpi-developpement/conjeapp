@@ -1,0 +1,12 @@
+#!/bin/sh
+# Maven wrapper minimal (Linux / macOS)
+MVNW_VERSION=3.9.9
+MVNW_HOME="$HOME/.m2/wrapper/dists/apache-maven-$MVNW_VERSION"
+MVN="$MVNW_HOME/apache-maven-$MVNW_VERSION/bin/mvn"
+if [ ! -x "$MVN" ]; then
+  mkdir -p "$MVNW_HOME"
+  echo "Téléchargement de Maven $MVNW_VERSION ..."
+  curl -fsSL "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$MVNW_VERSION/apache-maven-$MVNW_VERSION-bin.zip" -o "$MVNW_HOME/maven.zip"
+  unzip -q "$MVNW_HOME/maven.zip" -d "$MVNW_HOME" && rm "$MVNW_HOME/maven.zip"
+fi
+exec "$MVN" "$@"

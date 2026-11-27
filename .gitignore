@@ -1,0 +1,26 @@
+# Frontend (Next.js)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env*.local
+frontend/npm-debug.log*
+frontend/*.tsbuildinfo
+
+# Backend (Spring Boot / Maven / H2)
+backend/target/
+backend/data/
+data/
+*.mv.db
+*.trace.db
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Env & secrets
+.env
+.env.local
+
